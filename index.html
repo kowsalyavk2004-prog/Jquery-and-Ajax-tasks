@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .box {
+        /* border: 1px solid red; */
+        width: 100px;
+        height: 100px;
+        margin: 10px;
+        /* display: none; */
+    }
+
+    .box img {
+        /* border: 1px solid; */
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .box1 {
+        background-color: aqua;
+    }
+
+    .box2 {
+        background-color: #00ff2a;
+        display: none;
+    }
+
+    .box3 {
+        background-color: #8400ff;
+    }
+
+    #slide {
+        /* border: 1px solid; */
+        background-color: #00ff2a;
+        text-align: center;
+    }
+
+    .animatebox {
+
+        width: 100px;
+        height: 100px;
+        background-color: crimson;
+        position: absolute;
+        margin: 40px;
+    }
+
+    .animate {
+        border: 1px solid;
+        background-color: black;
+        color: white;
+        height: 50vh;
+
+    }
+
+    button {
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .fadebox {
+        border: 1px solid;
+        background-color: aqua;
+        padding: 10px;
+    }
+    .hibox{
+        border: 1px solid;
+        background-color: crimson;
+     padding: 10px;
+    }
+</style>
+
+<body>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <div class="hibox">
+        <h1>Hde and Show</h1>
+        <p id="para">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Culpa maxime nemo facilis modi dolores
+            consequuntur
+            nostrum ducimus sequi? Eos temporibus deleniti rerum reiciendis atque nemo eius hic amet reprehenderit
+            voluptas
+            repellat, explicabo, inventore vitae esse perspiciatis alias facere tempore neque facilis harum est. Modi
+            iusto
+            ea culpa quas? Assumenda alias atque aliquid beatae pariatur labore praesentium voluptatibus voluptate
+            repellat,
+            temporibus doloribus animi vitae fuga in dicta sint possimus eum cumque sit qui ad. Fugit optio sequi porro
+            minima magnam dolorum sit dolores, aliquam officia, officiis deserunt quisquam nam voluptatum fugiat minus
+            obcaecati? Nihil sunt voluptas sapiente velit sit nisi corrupti!</p>
+        <button id="hide">Hide</button>
+        <button id="show">show</button>
+        <button id="toggle">Toggle</button>
+    </div>
+
+
+    <div class="fadebox">
+        <h1>Fadein Fadeout</h1>
+        <div class="box1 box">
+            <img src="img/1.jpg" alt="">
+        </div>
+
+        <div class="box2 box">
+            <img src="img/2.webp" alt="">
+        </div>
+
+        <div class="box3 box">
+            <img src="img/3.jpg" alt="">
+        </div>
+        <button id="fadeout">Fadeout</button>
+        <button id="fadein">Fade in</button>
+        <button id="ftoggle">Fadetoggle</button>
+    </div>
+
+
+    <h1 id="slide">click to Slide</h1>
+    <p id="para2">Lorem, ipsum dolor. </p>
+
+    <div class="animate">
+        <h1>Animated</h1>
+        <div class="animatebox"></div>
+        <button id="clickani">Click animate</button>
+    </div>
+
+
+    <div class="ajaxbox">
+
+    </div>
+
+    <script>
+
+        $(document).ready(function () {
+            $("#hide").on("click", () => {
+                $("#para").hide()
+            })
+
+
+            $("#show").on("click", () => {
+                $("#para").show()
+            })
+
+
+            $("#toggle").on("click", () => {
+                $("#para").toggle()
+            })
+        })
+
+
+        //fadein fadeout
+
+        $(document).ready(function () {
+            $("#fadeout").on("click", () => {
+                $(".box1").fadeOut(1000)
+
+            })
+            $("#fadein").on("click", () => {
+                $(".box2").fadeIn(2000)
+
+            })
+            $("#ftoggle").on("click", () => {
+                $(".box3").fadeToggle(2000)
+
+            })
+        })
+
+
+        //SLIDEUP ,DOWN ,Toggle
+        $(document).ready(function () {
+            $("#slide").on("click", () => {
+                $("#para2").slideToggle("fast")
+            })
+        })
+
+        //ANIMATEED
+        $(document).ready(function () {
+            $("#clickani").on("click", () => {
+                $(".animatebox").animate({
+                    'left': "300px"
+                   
+
+
+                })
+            })
+        })
+
+        //ajax
+        $.ajax({
+            url: 'https://jsonplaceholder.typicode.com/todos/1',
+            method: "get",
+            success: function (response) {
+                console.log(response);
+                if (response) {
+                    $(".ajaxbox").html(`<h1>${response.title}</h1`)
+                }
+            },
+            error: function (err) {
+
+            }
+        })
+
+    </script>
+</body>
+
+</html>
